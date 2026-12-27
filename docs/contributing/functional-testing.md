@@ -319,7 +319,7 @@ Run the automated E2E test first:
 ```bash
 node tests/e2e/thresholds.test.js
 ```
-- [ ] `8/8 passed`
+- [ ] `12/12 passed`
 
 Then verify manually for confidence:
 
@@ -338,9 +338,12 @@ echo "Exit: $?"   # expected: 0
 
 node src/index.js scan tests/fixtures/fail-on-critical.html
 echo "Exit: $?"   # expected: 0 (no flag = no gate)
+
+node src/index.js scan tests/fixtures/missing-target --fail-on-any
+echo "Exit: $?"   # expected: 5 (target path not found)
 ```
 
-- [ ] All 5 exit codes match expected values
+- [ ] All 6 commands return the expected exit codes
 
 ---
 

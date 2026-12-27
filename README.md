@@ -224,7 +224,7 @@ Stacks on top of the built-in ignores (`node_modules/`, `dist/`, `build/`, `ally
 | `--fail-on-critical` | | Exit code 1 if any critical violations found |
 | `--fail-on-serious` | | Exit code 2 if any serious or critical violations found |
 | `--fail-on-any` | | Exit code 3 if any violations found (strictest gate) |
-| `--save-baseline` | | Snapshot current violations to `allycat-baseline.json` — exits 0 always |
+| `--save-baseline` | | Snapshot current violations to `allycat-baseline.json` — exits 0 after saving |
 | `--fail-on-new` | | Exit code 4 if any violation is not in the saved baseline |
 | `--json-file [name]` | `-j` | Save report to a JSON file |
 
@@ -237,6 +237,8 @@ allycat scan --fail-on-new                            # only fail on violations 
 allycat scan --json-file                              # auto-named: allycat-report-2026-06-02-143052.json
 allycat scan --json-file ci-report                    # custom name: ci-report.json
 ```
+
+If a specified scan target does not exist, AllyCat exits with code `5` even without a threshold flag.
 
 → See [CI/CD Integration Guide](docs/ci-integration.md) for exit code reference, baseline workflow, pre-commit hooks, and full pipeline examples.
 

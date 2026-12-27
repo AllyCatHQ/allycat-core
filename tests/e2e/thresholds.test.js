@@ -1,7 +1,7 @@
 /**
  * thresholds.test.js
  *
- * End-to-end tests for --fail-on-critical, --fail-on-serious, --fail-on-any.
+ * End-to-end tests for severity gates and missing scan targets.
  * Spawns the CLI as a child process and checks the exit code.
  *
  * Fixtures:
@@ -24,6 +24,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLI      = path.join(__dirname, '../..', 'src', 'index.js');
 const CRITICAL = path.join(__dirname, '../fixtures', 'fail-on-critical.html');
 const CLEAN    = path.join(__dirname, '../fixtures', 'fail-on-clean.html');
+const MISSING  = path.join('tests', 'fixtures', 'missing-target');
 
 // -----------------------------------------------------------------------------
 // Runner
@@ -32,6 +33,7 @@ const CLEAN    = path.join(__dirname, '../fixtures', 'fail-on-clean.html');
 function run(args) {
     const result = spawnSync('node', [CLI, 'scan', ...args], {
         encoding: 'utf8',
+        timeout: 30000,
         cwd: path.join(__dirname, '../..'),   // project root — needed for config lookup
     });
     return result.status;
@@ -75,6 +77,12 @@ assert('clean file    → exit 0', run([CLEAN,    '--fail-on-any']),      0);
 console.log('\n-- no flag (gate disabled) -------------------------------------');
 assert('critical file → exit 0', run([CRITICAL]),                       0);
 assert('clean file    → exit 0', run([CLEAN]),                          0);
+
+console.log('\n-- missing target ----------------------------------------------');
+assert('no flag       → exit 5', run([MISSING]),                       5);
+assert('--fail-on-any → exit 5', run([MISSING, '--fail-on-any']),      5);
+assert('--changed     → exit 5', run([MISSING, '--changed']),          5);
+assert('--watch       → exit 5', run([MISSING, '--watch']),            5);
 
 // -----------------------------------------------------------------------------
 // Summary

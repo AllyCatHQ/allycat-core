@@ -21,6 +21,20 @@ import { SUPPORTED_EXTENSIONS, MESSAGES, SCAN_MODES } from '../constants.js';
 // -----------------------------------------------------------------------------
 
 /**
+ * Check an explicit target before dispatching to any scan mode.
+ *
+ * @param {string} target - File or directory supplied on the command line
+ * @returns {boolean} Whether the target exists
+ */
+export function validateTarget(target) {
+    if (fs.existsSync(target)) return true;
+
+    p.log.error(chalk.red(`Target path not found: ${target}`));
+    p.outro(chalk.yellow(MESSAGES.VALID_PATH_REQUIRED));
+    return false;
+}
+
+/**
  * Resolve the scan input: either a list of git-changed files or a validated target path.
  *
  * @param {string|null} target - Target path from CLI
@@ -43,38 +57,11 @@ export async function resolveInputFiles(target, options) {
         return { targetPath: null, preResolvedFiles };
     }
 
-    const targetPath = validateAndResolveTarget(target);
-    if (target && targetPath === null) {
-        return null;
+    if (target) {
+        const targetType = fs.statSync(target).isDirectory() ? 'Directory' : 'File';
+        p.log.info(`Target: ${chalk.cyan(target)} (${targetType})`);
     }
-    return { targetPath, preResolvedFiles: null };
-}
-
-/**
- * Validate and resolve target path
- *
- * @param {string|null} target - Target path from CLI
- * @returns {string|null} - Resolved target or null if invalid
- */
-function validateAndResolveTarget(target) {
-    if (!target) {
-        return null;
-    }
-
-    const absolutePath = path.resolve(process.cwd(), target);
-
-    if (!fs.existsSync(absolutePath)) {
-        p.log.error(chalk.red(`Target path not found: ${target}`));
-        p.outro(chalk.yellow(MESSAGES.VALID_PATH_REQUIRED));
-        return null;
-    }
-
-    const stats = fs.statSync(absolutePath);
-    const targetType = stats.isDirectory() ? 'Directory' : 'File';
-    p.log.info(`Target: ${chalk.cyan(target)} (${targetType})`);
-
-    // Return relative path for cleaner output
-    return target;
+    return { targetPath: target, preResolvedFiles: null };
 }
 
 /**

@@ -9,7 +9,7 @@ import * as p from '@clack/prompts';
 import chalk from 'chalk';
 import { loadConfig } from '../utils/configLoader.js';
 import { watchMode } from './watchMode.js';
-import { resolveInputFiles, executeScan, preflightScan } from './scanDispatcher.js';
+import { validateTarget, resolveInputFiles, executeScan, preflightScan } from './scanDispatcher.js';
 import { handleScanResult } from './scanResultHandler.js';
 import { loadIgnoreFile } from '../utils/fileResolver.js';
 import { SUPPORTED_EXTENSIONS_DISPLAY, MESSAGES, UI, SCAN_MODES, getStandardLabel } from '../constants.js';
@@ -30,6 +30,10 @@ export async function scanCommand(target = null, options = {}) {
     p.intro(`${chalk.bgMagenta.white(UI.INTRO_SCAN)}`);
 
     if (target) target = expandUserPath(target);
+    if (target && !validateTarget(target)) {
+        process.exitCode = 5;
+        return;
+    }
 
     // --ci preset: expand into constituent flags before any other code reads options
     if (options.ci) {
