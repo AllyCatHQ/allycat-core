@@ -80,6 +80,7 @@ export const FAQ_ITEMS = [
    ${chalk.red('2')} — serious violations found   → --fail-on-serious triggered
    ${chalk.red('3')} — any violations found       → --fail-on-any triggered
    ${chalk.red('4')} — new violations vs baseline → --fail-on-new triggered
+   ${chalk.red('5')} — target path not found      → scan aborted, even without a gate
 
    Combine with ${chalk.cyan('--json-file')} to block ${chalk.bold('and')} save a report:
    ${chalk.yellow(`${CLI.SCAN} --fail-on-serious --json-file ${DEFAULT_REPORT_NAME}`)}`

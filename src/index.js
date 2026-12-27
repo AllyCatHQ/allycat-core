@@ -87,7 +87,7 @@ program
   .option('-c, --changed', 'Scan only files changed since the last commit (requires git)')
   .option('-w, --watch', 'Watch files and re-scan incrementally on every change')
   .option('-e, --existing', 'In watch mode: show full details of pre-existing violations on startup (default: counts only)')
-  .option('--save-baseline', 'Save all current violations as a baseline — exits 0 always')
+  .option('--save-baseline', 'Save all current violations as a baseline — exits 0 after saving')
   .option('--fail-on-new', 'Exit code 4 if any violation is not in the baseline (requires --save-baseline to have been run first)')
   .option('--no-snippet', 'Hide source/HTML snippet per violation')
   .option('--no-help', 'Hide help text per violation')
@@ -103,6 +103,7 @@ program
 ${chalk.bold('Arguments:')}
   ${chalk.cyan('target')}    Optional file or folder path to scan
             If omitted, scans entire project
+            If the target does not exist, exits with code 5
             Supported types: ${chalk.dim(SUPPORTED_EXTENSIONS_DISPLAY)}
 
 ${chalk.bold('Scan Modes:')}

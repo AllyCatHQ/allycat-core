@@ -22,6 +22,7 @@ This guide covers exit codes, baseline workflows, CI mode, and pipeline examples
 | `2` | `--fail-on-serious` | Serious or critical violations found |
 | `3` | `--fail-on-any` | Any violations found (strictest gate) |
 | `4` | `--fail-on-new` | New violation found that was not in the saved baseline |
+| `5` | — | The specified target path does not exist. The scan stops even without a threshold flag. |
 
 Use exit gate flags to control when the pipeline fails:
 

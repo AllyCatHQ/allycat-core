@@ -240,7 +240,7 @@ docker run --rm allycat-crosstest \
            allycat scan /app/tests/fixtures/sample.html && \
            node /app/tests/e2e/thresholds.test.js && \
            node /app/tests/e2e/concurrency.test.js"
-# Expected: allycat version printed, 8 violations found, 8/8 passed, concurrency output
+# Expected: allycat version printed, 8 violations found, 12/12 passed, concurrency output
 ```
 
 ### 3d. GitHub Actions (CI Verification)
@@ -316,7 +316,7 @@ allycat --version
 allycat --help
 allycat init         # run through wizard, accept defaults
 node src/index.js scan tests/fixtures/sample.html
-node tests/e2e/thresholds.test.js    # expect: 8/8 passed
+node tests/e2e/thresholds.test.js    # expect: 12/12 passed
 ```
 
 For the complete feature-by-feature test list (all file types, output modes, standards, RTL, watch mode, exit codes, etc.) see:
@@ -472,7 +472,7 @@ Run these after switching Node versions (use `nvm use <version>`):
   node --version   # → v20.x.x
   node tests/e2e/thresholds.test.js
   ```
-  Expected: `8/8 passed`. Exit 0.
+  Expected: `12/12 passed`. Exit 0.
 
 - ⬜ **Node 22 — forward compatibility**
   ```bash
@@ -493,7 +493,7 @@ Run all three automated E2E scripts in sequence:
 # Prerequisites: allycat.config.json exists, Playwright Chromium installed
 
 node tests/e2e/thresholds.test.js
-# Expected: 8/8 passed
+# Expected: 12/12 passed
 
 node tests/e2e/concurrency.test.js
 # Expected: prints Machine RAM, Quick ceiling, Full ceiling — no crash
